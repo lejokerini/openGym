@@ -5897,4 +5897,13 @@ export default {
   "Preview on": "Önizleme yeri",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "biraz daha kısa",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "Antrenörün",
+  "Share with my trainer": "Antrenörümle paylaş",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "Antrenörün günlük toplamlarını ve hedeflerini görür, öğünlerini asla görmez. Token, sen bunu kapatana kadar sunucuda mühürlü kalır.",
+  "Shared with your trainer": "Antrenörünle paylaşıldı",
+  "No longer shared with your trainer": "Artık antrenörünle paylaşılmıyor",
+  "Linked, but nothing logged in the last 7 days.": "Bağlı, ama son 7 günde hiçbir şey girilmemiş.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "Beslenme uygulaması yanıt vermedi. Rakamlar kendiliğinden geri gelir.",
+  "Last 7 days, not counting today.": "Son 7 gün, bugün hariç.",
 }

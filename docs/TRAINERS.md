@@ -268,12 +268,23 @@ that grant gets, rendered by the same component, so it cannot drift from the tru
 
 `api/sources/nutrition.js` is the interface (`status(memberId)`, `getSummary(memberId, { from, to })`).
 The default source knows nothing, so the category reads "no nutrition app linked yet". With
-`NUTRITION_SOURCE=opennutrition` and `NUTRITION_URL`, the server asks openNutrition's
-`/api/v1/integration/summary` on the member's behalf with their `summary:read` token, only when a
-trainer with nutrition at See opens the member, and caches the answer for 15 minutes. The trainer
-never sees the token. Linking an openNutrition account in openGym (and sealing the token in
-`DATA_DIR/integrations/`) comes with openNutrition's public release; until then `tokenFor` returns
-nothing and the source reports `not-linked`.
+`NUTRITION_SOURCE=opennutrition` and `NUTRITION_URL`, the server asks that app's
+`/api/v1/integration/summary` (`opennutrition.summary.v1`: openNutrition, or Macrolens, which serves
+the same summary) on the member's behalf with their `summary:read` token, only when a trainer with
+nutrition at See opens the member, and caches the answer for 15 minutes. The trainer never sees the
+token.
+
+The token comes from the member. Their device already links the app (Settings → Integrations →
+Sister apps → openNutrition, token on the phone); when that link points at the same address as
+`NUTRITION_URL`, the card shows "Share with my trainer". Turning it on sends the device's token to
+`PUT /api/nutrition/link`, which reads the summary once with it and keeps it sealed in db.json
+(`nutritionLinks`, `sources/nutrition-links.js`, the integrations key bound to the member's id).
+Turning it off, unlinking that token on the device, or deleting the account forgets it
+(`DELETE /api/nutrition/link`). Grant and token are separate: the trainer sees numbers only with both.
+
+The dashboard shows the 7 days before today (today is still being logged), averaged the way the
+performance report does it: energy and protein a day against the targets, days logged, protein
+target hits and protein meals (`frontend/src/lib/nutrition-share.js` `trainerNutrition`).
 
 ## Storage
 

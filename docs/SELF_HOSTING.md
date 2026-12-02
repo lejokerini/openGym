@@ -1138,12 +1138,18 @@ trainer's change to a member's plan or weigh-ins is written on the server and re
 member's devices on their next sync check like a change from another device; the member can undo
 each one for 30 days. Members are told by push when a connection is made or their sharing
 changes, so give the server push keys as for reminders (it does without, the notice in the app
-stays). To fill the nutrition category from openNutrition:
+stays). To fill the nutrition category from openNutrition (or another app serving the same
+summary, such as Macrolens):
 
 ```
 NUTRITION_SOURCE=opennutrition
 NUTRITION_URL=https://nutrition.example.com
 ```
+
+Each member then links the app on their device and turns on "Share with my trainer" in the
+openNutrition card, which only shows when the device links the same address as `NUTRITION_URL`.
+The nutrition app has to allow the web app's origin for the device link (CORS, see
+docs/dev/SISTER_APPS.md); the server's own reads need nothing.
 
 Since 1.4.5 the admin dashboard no longer shows anyone's workouts or weigh-ins: the user detail
 has counts, storage and last sync only. The data is still readable on disk by whoever runs the

@@ -5863,4 +5863,13 @@ export default {
   "Preview on": "Xem trước trên",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "ngắn hơn",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "Huấn luyện viên của bạn",
+  "Share with my trainer": "Chia sẻ với huấn luyện viên",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "Huấn luyện viên thấy tổng mỗi ngày và mục tiêu của bạn, không bao giờ thấy bữa ăn. Token được niêm phong trên máy chủ cho đến khi bạn tắt mục này.",
+  "Shared with your trainer": "Đã chia sẻ với huấn luyện viên",
+  "No longer shared with your trainer": "Không còn chia sẻ với huấn luyện viên",
+  "Linked, but nothing logged in the last 7 days.": "Đã liên kết, nhưng 7 ngày qua chưa ghi gì.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "Ứng dụng dinh dưỡng không phản hồi. Số liệu sẽ tự quay lại.",
+  "Last 7 days, not counting today.": "7 ngày qua, không tính hôm nay.",
 };

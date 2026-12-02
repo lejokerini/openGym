@@ -5900,4 +5900,13 @@ export default {
   "Preview on": "Előnézet itt",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "kicsit rövidebben",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "Az edződ",
+  "Share with my trainer": "Megosztás az edzőmmel",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "Az edződ látja a napi összesítéseidet és céljaidat, az étkezéseidet soha. A token lezárva marad a szerveren, amíg ki nem kapcsolod.",
+  "Shared with your trainer": "Megosztva az edződdel",
+  "No longer shared with your trainer": "Már nincs megosztva az edződdel",
+  "Linked, but nothing logged in the last 7 days.": "Összekapcsolva, de az elmúlt 7 napban semmi sincs rögzítve.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "A táplálkozási app nem válaszolt. A számok maguktól visszajönnek.",
+  "Last 7 days, not counting today.": "Az elmúlt 7 nap, a mai nélkül.",
 }

@@ -5894,4 +5894,13 @@ export default {
   "Preview on": "Попередній перегляд на",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "трохи коротше",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "Твій тренер",
+  "Share with my trainer": "Поділитися з тренером",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "Тренер бачить твої денні підсумки й цілі, але ніколи — твої прийоми їжі. Токен зберігається запечатаним на сервері, доки ти це не вимкнеш.",
+  "Shared with your trainer": "Доступно тренеру",
+  "No longer shared with your trainer": "Більше не доступно тренеру",
+  "Linked, but nothing logged in the last 7 days.": "Прив’язано, але за останні 7 днів нічого не записано.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "Застосунок харчування не відповів. Цифри повернуться самі.",
+  "Last 7 days, not counting today.": "Останні 7 днів, без сьогоднішнього.",
 }

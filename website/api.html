@@ -328,7 +328,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   <p class="api-facts">
     <span>OpenAPI 3.1.0</span>
     <span>openGym v1.4.5</span>
-    <span>177 endpoints</span>
+    <span>180 endpoints</span>
     <span>AGPL-3.0-or-later</span>
   </p>
 
@@ -4348,6 +4348,110 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   <p class="sub">Trainers, gym leads and studios (docs/TRAINERS.md). Off unless the server runs with <code>TRAINERS=on</code>; then every route here answers, otherwise 404 <code>trainers-off</code>. A member connects to a trainer with the trainer's code and a consent, decides per category what is shared, and can change or end it any time, effective on the next request. Every route spends a per-account budget (429 <code>rate-limited</code>, Retry-After).</p>
   <div class="eps">
 
+<details class="ep" id="op-nutritionLinkGet">
+  <summary>
+    <span class="m get">GET</span>
+    <span class="ep-path"><code>/api/nutrition/link</code></span>
+    <span class="ep-chev" aria-hidden="true"></span>
+    <span class="ep-sum">Whether this profile shares a nutrition token with its trainers</span>
+  </summary>
+  <div class="ep-body">
+<p>The token a member shares from the openNutrition card so a trainer whose grant has nutrition at See gets the numbers (docs/TRAINERS.md, &quot;Nutrition&quot;). <code>available</code> is false unless the server runs with <code>TRAINERS</code> and <code>NUTRITION_URL</code>; <code>url</code> is that address. The token itself is never answered.</p>
+    <p class="ep-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Requires a session: the cookie set at sign-in, or <code>Authorization: Bearer &lt;token&gt;</code> from mobile-app pairing.</span></p>
+
+
+    <p class="ep-h">Responses</p>
+    <div class="ptab">
+  <div class="prow rrow">
+    <span class="r-code s2">200</span>
+    <span class="p-desc">The link, or <code>linked false</code>.<span class="r-sig"><a href="#schema-NutritionLink">NutritionLink</a></span></span>
+  </div>
+  <div class="prow rrow">
+    <span class="r-code s4">401</span>
+    <span class="p-desc">No session, expired/revoked session, or a disabled account.<span class="r-sig"><code>{&quot;error&quot;:&quot;not signed in&quot;}</code></span></span>
+  </div>
+    </div>
+  </div>
+</details>
+
+<details class="ep" id="op-nutritionLinkSet">
+  <summary>
+    <span class="m put">PUT</span>
+    <span class="ep-path"><code>/api/nutrition/link</code></span>
+    <span class="ep-chev" aria-hidden="true"></span>
+    <span class="ep-sum">Share a nutrition token with the server, for trainers</span>
+  </summary>
+  <div class="ep-body">
+<p>The <code>on_…</code> token with <code>summary:read</code> that this device already uses. The server reads the summary at <code>NUTRITION_URL</code> once with it before it keeps it, sealed (sources/nutrition-links.js). A new token replaces the old one.</p>
+    <p class="ep-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Requires a session: the cookie set at sign-in, or <code>Authorization: Bearer &lt;token&gt;</code> from mobile-app pairing.</span></p>
+
+<p class="ep-h">Request body <span class="p-hint">(JSON)</span></p><div class="ptab">
+  <div class="prow">
+    <span class="p-name">token<em class="p-req" title="required">required</em></span>
+    <span class="p-type">string</span>
+    <span class="p-desc"></span>
+  </div>
+</div>
+    <p class="ep-h">Responses</p>
+    <div class="ptab">
+  <div class="prow rrow">
+    <span class="r-code s2">200</span>
+    <span class="p-desc">Shared.<span class="r-sig"><a href="#schema-NutritionLink">NutritionLink</a></span></span>
+  </div>
+  <div class="prow rrow">
+    <span class="r-code s4">400</span>
+    <span class="p-desc">Not a summary token (<code>code token</code>).</span>
+  </div>
+  <div class="prow rrow">
+    <span class="r-code s4">401</span>
+    <span class="p-desc">No session, expired/revoked session, or a disabled account.<span class="r-sig"><code>{&quot;error&quot;:&quot;not signed in&quot;}</code></span></span>
+  </div>
+  <div class="prow rrow">
+    <span class="r-code s4">403</span>
+    <span class="p-desc">The nutrition app refused the token (<code>code revoked</code>).</span>
+  </div>
+  <div class="prow rrow">
+    <span class="r-code s4">404</span>
+    <span class="p-desc">Trainers or <code>NUTRITION_URL</code> are off on this server (<code>code unavailable</code>).</span>
+  </div>
+  <div class="prow rrow">
+    <span class="r-code s5">502</span>
+    <span class="p-desc">The nutrition app could not be reached</span>
+  </div>
+  <div class="prow rrow">
+    <span class="r-code s5">503</span>
+    <span class="p-desc">The server secret is missing.</span>
+  </div>
+    </div>
+  </div>
+</details>
+
+<details class="ep" id="op-nutritionLinkDelete">
+  <summary>
+    <span class="m delete">DELETE</span>
+    <span class="ep-path"><code>/api/nutrition/link</code></span>
+    <span class="ep-chev" aria-hidden="true"></span>
+    <span class="ep-sum">Stop sharing the nutrition token</span>
+  </summary>
+  <div class="ep-body">
+<p>The server forgets the token and what it read with it. The device link stays.</p>
+    <p class="ep-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Requires a session: the cookie set at sign-in, or <code>Authorization: Bearer &lt;token&gt;</code> from mobile-app pairing.</span></p>
+
+
+    <p class="ep-h">Responses</p>
+    <div class="ptab">
+  <div class="prow rrow">
+    <span class="r-code s2">200</span>
+    <span class="p-desc">Not shared any more.<span class="r-sig"><a href="#schema-NutritionLink">NutritionLink</a></span></span>
+  </div>
+  <div class="prow rrow">
+    <span class="r-code s4">401</span>
+    <span class="p-desc">No session, expired/revoked session, or a disabled account.<span class="r-sig"><code>{&quot;error&quot;:&quot;not signed in&quot;}</code></span></span>
+  </div>
+    </div>
+  </div>
+</details>
+
 <details class="ep" id="op-sharingOverview">
   <summary>
     <span class="m get">GET</span>
@@ -7719,6 +7823,44 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
     <span class="p-name">notes</span>
     <span class="p-type">&quot;off&quot; | &quot;view&quot;</span>
     <span class="p-desc"></span>
+  </div>
+</div>
+  </div>
+</details>
+
+<details class="ep sch" id="schema-NutritionLink">
+  <summary>
+    <span class="sch-name"><code>NutritionLink</code></span>
+    <span class="ep-chev" aria-hidden="true"></span>
+    <span class="ep-sum"></span>
+  </summary>
+  <div class="ep-body">
+
+<div class="ptab">
+  <div class="prow">
+    <span class="p-name">available</span>
+    <span class="p-type">boolean</span>
+    <span class="p-desc">The server can keep a nutrition token (trainers and NUTRITION_URL on).</span>
+  </div>
+  <div class="prow">
+    <span class="p-name">url</span>
+    <span class="p-type">string</span>
+    <span class="p-desc">The nutrition app the server reads (NUTRITION_URL).</span>
+  </div>
+  <div class="prow">
+    <span class="p-name">linked</span>
+    <span class="p-type">boolean</span>
+    <span class="p-desc"></span>
+  </div>
+  <div class="prow">
+    <span class="p-name">hint</span>
+    <span class="p-type">string</span>
+    <span class="p-desc">The token's last four characters.</span>
+  </div>
+  <div class="prow">
+    <span class="p-name">at</span>
+    <span class="p-type">integer</span>
+    <span class="p-desc">When it was shared (ms).</span>
   </div>
 </div>
   </div>

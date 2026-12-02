@@ -5897,4 +5897,13 @@ export default {
   "Preview on": "Aperçu sur",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "un peu plus court",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "Ton coach",
+  "Share with my trainer": "Partager avec mon coach",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "Ton coach voit tes totaux du jour et tes objectifs, jamais tes repas. Le jeton reste scellé sur le serveur jusqu’à ce que tu coupes ceci.",
+  "Shared with your trainer": "Partagé avec ton coach",
+  "No longer shared with your trainer": "Plus partagé avec ton coach",
+  "Linked, but nothing logged in the last 7 days.": "Lié, mais rien de saisi ces 7 derniers jours.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "L’appli de nutrition n’a pas répondu. Les chiffres reviendront tout seuls.",
+  "Last 7 days, not counting today.": "7 derniers jours, sans compter aujourd’hui.",
 }

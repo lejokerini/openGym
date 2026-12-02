@@ -5976,4 +5976,13 @@ export default {
   "Preview on": "প্রিভিউ দেখুন",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "একটু কম সময়",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "আপনার ট্রেইনার",
+  "Share with my trainer": "আমার ট্রেইনারের সাথে শেয়ার করুন",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "আপনার ট্রেইনার আপনার দিনের মোট ও লক্ষ্য দেখেন, আপনার খাবার কখনো নয়। আপনি এটি বন্ধ না করা পর্যন্ত টোকেন সার্ভারে সিল করা থাকে।",
+  "Shared with your trainer": "আপনার ট্রেইনারের সাথে শেয়ার করা হয়েছে",
+  "No longer shared with your trainer": "আর আপনার ট্রেইনারের সাথে শেয়ার করা নেই",
+  "Linked, but nothing logged in the last 7 days.": "লিংক করা আছে, কিন্তু গত ৭ দিনে কিছু লেখা হয়নি।",
+  "The nutrition app did not answer. The numbers come back by themselves.": "পুষ্টি অ্যাপ সাড়া দেয়নি। সংখ্যাগুলো নিজেই ফিরে আসবে।",
+  "Last 7 days, not counting today.": "গত ৭ দিন, আজ বাদে।",
 }
