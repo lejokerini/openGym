@@ -12,6 +12,7 @@ import { Segmented, Button } from './ui.jsx'
 import Icon from './Icon.jsx'
 import TrainerPhotos from './TrainerPhotos.jsx'
 import { isoRun } from '../lib/bidi.js'
+import { trainerNutrition } from '../lib/nutrition-share.js'
 
 const TAB_CATS = { overview: ['metrics', 'bodyweight'], workouts: ['workouts'], plan: ['plans'], body: ['bodyweight', 'measurements'], notes: ['notes'] }
 
@@ -41,6 +42,26 @@ function Spark({ points }) {
 
 function Tile({ label, value, sub }) {
   return <div className="tr-tile"><div className="tr-tile-l">{label}</div><div className="tr-tile-v">{value}</div>{sub && <div className="tr-tile-s">{sub}</div>}</div>
+}
+
+// The member's day totals from their nutrition app (lib/nutrition-share.js trainerNutrition):
+// the 7 days before today, the way the performance report averages them.
+function Nutrition({ d }) {
+  const st = d.nutrition?.status
+  const n = st === 'ok' ? trainerNutrition(d.nutrition.summary, d.today || todayISO()) : null
+  const empty = st === 'ok' ? (d.nutrition.summary ? t('Linked, but nothing logged in the last 7 days.') : t('The nutrition app did not answer. The numbers come back by themselves.'))
+    : st === 'error' ? t('The nutrition app did not answer. The numbers come back by themselves.') : t('Shared, but no nutrition app is linked yet.')
+  return <div className="tr-card"><div className="tr-card-t">{t('Nutrition')}</div>
+    {n ? <>
+      <div className="tr-tiles">
+        <Tile label={t('Energy a day')} value={n.kcal != null ? `${fmtNum(n.kcal)} kcal` : '–'} sub={n.kcalTarget ? t('Target {0}', fmtNum(n.kcalTarget) + ' kcal') : null} />
+        <Tile label={t('Protein a day')} value={n.protein != null ? `${fmtNum(n.protein)} g` : '–'} sub={n.proteinTarget ? t('Target {0}', fmtNum(n.proteinTarget) + ' g') : null} />
+        <Tile label={t('Days logged')} value={`${fmtNum(n.days)} / ${fmtNum(n.of)}`} sub={n.proteinHit != null ? t('Protein target hit on {0}', `${fmtNum(n.proteinHit)}/${fmtNum(n.proteinDays)}`) : null} />
+        {n.proteinMeals != null && <Tile label={t('Protein meals a day')} value={fmtNum(n.proteinMeals)} />}
+      </div>
+      <p className="tr-tile-s">{t('Last 7 days, not counting today.')}{n.partial ? ' ' + t('Some days had foods without numbers, so their totals are a little low.') : ''}</p>
+    </> : <p className="tr-empty">{empty}</p>}
+  </div>
 }
 
 function Overview({ d }) {
@@ -249,8 +270,7 @@ export default function TrainerMember({ d, onBack, onComment, onEdit, onLog, onA
       {tab === 'body' && <Body d={d} onWeigh={onWeigh} onMeasure={onMeasure} levels={levels} />}
       {tab === 'notes' && <Notes d={d} />}
       {tab === 'activity' && <Activity d={d} />}
-      {tab === 'overview' && shared.has('nutrition') && <div className="tr-card"><div className="tr-card-t">{t('Nutrition')}</div>
-        <p className="tr-empty">{d.nutrition?.status === 'ok' ? t('Linked. Numbers arrive with the next version of openNutrition.') : t('Shared, but no nutrition app is linked yet.')}</p></div>}
+      {tab === 'overview' && shared.has('nutrition') && <Nutrition d={d} />}
       {tab === 'overview' && shared.has('photos') && <TrainerPhotos photos={d.photos} memberId={preview ? null : d.member?.id} />}
     </div>
     {notShared.length > 0 && <p className="tr-foot">{t('Not shared: {0}. {1} decides.', notShared.map(categoryLabel).join(', '), d.member?.name || '')}</p>}

@@ -155,9 +155,11 @@ ends access; openGym shows "Needs attention" on the card and keeps the old numbe
 
 `api/sources/nutrition.js` (the trainer's nutrition category, `NUTRITION_SOURCE=opennutrition`)
 reads the same summary. Its `cleanDay` reads both openNutrition's names (`energy`, `carbohydrate`,
-`targets`) and its own older ones (`kcal`, `carbs`, `target`). A server-side link (so the trainer
-dashboard gets the member's token) is not built: the device link above keeps the token on the
-phone on purpose.
+`targets`) and its own older ones (`kcal`, `carbs`, `target`). The device link above keeps the token
+on the phone; a member who wants their trainer to see the numbers shares that same token with the
+server from the card ("Share with my trainer", `PUT /api/nutrition/link`), only when the device
+links the server's own `NUTRITION_URL`. The server keeps it sealed and never hands it out
+(docs/TRAINERS.md, "Nutrition").
 
 ## openRunning → openGym (planned)
 

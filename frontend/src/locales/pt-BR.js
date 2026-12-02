@@ -4326,6 +4326,15 @@ export const PT_BR_OVERRIDES = {
   "iOS ends it after 8 hours, and a swipe removes it. It comes back with your next set.": "O iOS encerra depois de 8 horas, e um deslize remove. Volta com sua próxima série.",
   "Android Settings, Apps, openGym, Notifications.": "Configurações do Android, Apps, openGym, Notificações.",
   "Follows the main page. Switch this on to pick the details and buttons for this type yourself.": "Segue a página principal. Ative isto para escolher você mesmo os detalhes e os botões deste tipo.",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "Seu treinador",
+  "Share with my trainer": "Compartilhar com meu treinador",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "Seu treinador vê seus totais do dia e suas metas, nunca suas refeições. O token fica lacrado no servidor até você desligar isto.",
+  "Shared with your trainer": "Compartilhado com seu treinador",
+  "No longer shared with your trainer": "Não é mais compartilhado com seu treinador",
+  "Linked, but nothing logged in the last 7 days.": "Conectado, mas nada registrado nos últimos 7 dias.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "O app de nutrição não respondeu. Os números voltam sozinhos.",
+  "Last 7 days, not counting today.": "Últimos 7 dias, sem contar hoje.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

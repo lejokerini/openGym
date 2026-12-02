@@ -5908,4 +5908,13 @@ export default {
   "Preview on": "ดูตัวอย่างบน",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "สั้นลงหน่อย",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "เทรนเนอร์ของคุณ",
+  "Share with my trainer": "แชร์กับเทรนเนอร์ของฉัน",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "เทรนเนอร์จะเห็นยอดรวมรายวันและเป้าหมายของคุณ แต่ไม่เห็นมื้ออาหาร โทเค็นถูกปิดผนึกไว้บนเซิร์ฟเวอร์จนกว่าคุณจะปิดตัวเลือกนี้",
+  "Shared with your trainer": "แชร์กับเทรนเนอร์แล้ว",
+  "No longer shared with your trainer": "ไม่ได้แชร์กับเทรนเนอร์แล้ว",
+  "Linked, but nothing logged in the last 7 days.": "เชื่อมแล้ว แต่ไม่มีการบันทึกใน 7 วันที่ผ่านมา",
+  "The nutrition app did not answer. The numbers come back by themselves.": "แอปโภชนาการไม่ตอบ ตัวเลขจะกลับมาเอง",
+  "Last 7 days, not counting today.": "7 วันที่ผ่านมา ไม่นับวันนี้",
 }

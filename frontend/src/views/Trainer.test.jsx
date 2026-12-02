@@ -139,6 +139,34 @@ describe('one member', () => {
     expect(host.textContent).toContain('from Marco')
     expect(host.textContent).toContain('Assign a routine')
   })
+  it('shows the shared nutrition: the 7 days before today against the targets', async () => {
+    const back = n => new Date(Date.parse(today + 'T12:00:00Z') - n * 86400000).toISOString().slice(0, 10)
+    const T = { kcal: 2250, protein: 168 }
+    const m = mocks.answers['/api/trainer/member']
+    mocks.answers['/api/trainer/member'] = { ...m, levels: lv({ nutrition: 'view' }), shared: [...m.shared, 'nutrition'],
+      nutrition: { status: 'ok', summary: { source: 'opennutrition', days: [
+        { date: back(2), kcal: 2100, protein: 170, target: T, logged: true, proteinMeals: 4 },
+        { date: back(1), kcal: 2300, protein: 150, target: T, logged: true, proteinMeals: 2 },
+        { date: today, kcal: 500, protein: 30, target: T, logged: true },
+      ] } } }
+    mocks.params = { id: 'u_lea' }
+    let host = render(<TrainerPage />)
+    await settle()
+    const card = [...host.querySelectorAll('.tr-card')].find(c => c.textContent.startsWith('Nutrition'))
+    expect(card.textContent).toContain('2,200 kcal')
+    expect(card.textContent).toContain('Target 2,250 kcal')
+    expect(card.textContent).toContain('160 g')
+    expect(card.textContent).toContain('2 / 7')
+    expect(card.textContent).toContain('Protein target hit on 1/2')
+    expect(card.textContent).toContain('Last 7 days, not counting today.')
+
+    // Linked, nothing logged; or not linked at all.
+    for (const r of mounted.splice(0)) act(() => r.unmount())
+    mocks.answers['/api/trainer/member'] = { ...mocks.answers['/api/trainer/member'], nutrition: { status: 'not-linked' } }
+    host = render(<TrainerPage />)
+    await settle()
+    expect(host.textContent).toContain('Shared, but no nutrition app is linked yet.')
+  })
   it('corrects a workout, logs one and a check-in, each as the member allows', async () => {
     mocks.params = { id: 'u_lea' }
     const m = mocks.answers['/api/trainer/member']

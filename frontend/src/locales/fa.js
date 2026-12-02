@@ -5863,4 +5863,13 @@ export default {
   "Preview on": "پیش‌نمایش روی",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "کمی کوتاه‌تر",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "ترینر تو",
+  "Share with my trainer": "اشتراک با ترینرم",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "ترینرت جمع روزانه و هدف‌هایت را می‌بیند، هرگز وعده‌های غذایی‌ات را نه. توکن تا وقتی این را خاموش کنی، مهرشده روی سرور می‌ماند.",
+  "Shared with your trainer": "با ترینرت به اشتراک گذاشته شد",
+  "No longer shared with your trainer": "دیگر با ترینرت به اشتراک گذاشته نمی‌شود",
+  "Linked, but nothing logged in the last 7 days.": "وصل است، اما در ۷ روز گذشته چیزی ثبت نشده.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "اپ تغذیه جواب نداد. عددها خودشان برمی‌گردند.",
+  "Last 7 days, not counting today.": "۷ روز گذشته، بدون امروز.",
 }

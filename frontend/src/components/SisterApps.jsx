@@ -5,6 +5,7 @@ import { dateLocale } from '../lib/i18n-core.js'
 import { appBase } from '../lib/api.js'
 import { fmtAgo } from '../lib/format.js'
 import { loadLink, onNutritionChange, link, unlink, refresh, setShown, guessUrl, cleanUrl, fastingNow } from '../lib/sister-nutrition.js'
+import { sameApp, shareInfo, shareWithTrainer, stopSharing } from '../lib/nutrition-share.js'
 import { confirmSheet } from '../sheets.jsx'
 import Icon from './Icon.jsx'
 import { Section, Row, Switch, Button, TextField } from './ui.jsx'
@@ -76,8 +77,35 @@ function LinkSetup({ close }) {
   </>
 }
 
+// "Share with my trainer": the same token, handed to the server so a trainer with nutrition at See
+// gets the day totals (lib/nutrition-share.js). Only where the server reads this very app.
+function useShareInfo() {
+  const [info, setInfo] = useState(null)
+  useEffect(() => { let live = true; shareInfo().then(i => { if (live) setInfo(i) }, () => {}); return () => { live = false } }, [])
+  return [info, setInfo]
+}
+
+function TrainerShare({ l, info, setInfo }) {
+  const [busy, setBusy] = useState(false)
+  if (!info?.available || !sameApp(l.url, info.url)) return null
+  const flip = async on => {
+    setBusy(true)
+    try {
+      setInfo(on ? await shareWithTrainer() : await stopSharing())
+      useUI.getState().toast(on ? t('Shared with your trainer') : t('No longer shared with your trainer'))
+    } catch (e) { useUI.getState().toast(linkErrorText(e?.data?.code)) }
+    setBusy(false)
+  }
+  return <Section title={t('Your trainer')} footer={t('Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.')}>
+    <Row icon="personCircle" iconTint="var(--orange)" title={t('Share with my trainer')}>
+      <Switch aria-label={t('Share with my trainer')} checked={!!info.linked} disabled={busy} onChange={flip} />
+    </Row>
+  </Section>
+}
+
 function LinkManage({ l, close }) {
   const [busy, setBusy] = useState(false)
+  const [info, setInfo] = useShareInfo()
   const now = async () => {
     setBusy(true)
     const r = await refresh({ force: true })
@@ -88,7 +116,11 @@ function LinkManage({ l, close }) {
     title: t('Unlink openNutrition?'),
     message: t('This device forgets the link and the numbers it read. Nothing changes in openNutrition; revoke the token there too if you like.'),
     confirmText: t('Unlink'), danger: true,
-    onConfirm: async () => { await unlink(); close(); useUI.getState().toast(t('Unlinked')) },
+    onConfirm: async () => {
+      // The token this device shared for the trainer goes with it.
+      if (info?.linked && info.hint && info.hint === l.hint) await stopSharing().catch(() => {})
+      await unlink(); close(); useUI.getState().toast(t('Unlinked'))
+    },
   })
   return <>
     <Head status={l.error ? 'attention' : 'connected'} />
@@ -110,6 +142,7 @@ function LinkManage({ l, close }) {
         <Switch aria-label={t('Fasting window on Home')} checked={l.show.home !== false} onChange={v => setShown('home', v)} />
       </Row>
     </Section>
+    <TrainerShare l={l} info={info} setInfo={setInfo} />
     <Button variant="tinted" icon="reset" disabled={busy} onClick={now}>{busy ? t('Checking…') : t('Read now')}</Button>
     <div className="sect-b intg-end">
       <button type="button" className="lrow tap danger" onClick={off}>

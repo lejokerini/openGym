@@ -5890,4 +5890,13 @@ export default {
   "Preview on": "預覽位置",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "縮短一點",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "你的教練",
+  "Share with my trainer": "與我的教練共享",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "教練能看到你每天的總量與目標，永遠看不到你吃了什麼。在你關閉此項之前，權杖會加密保存在伺服器上。",
+  "Shared with your trainer": "已與教練共享",
+  "No longer shared with your trainer": "已不再與教練共享",
+  "Linked, but nothing logged in the last 7 days.": "已連結，但最近 7 天沒有記錄。",
+  "The nutrition app did not answer. The numbers come back by themselves.": "飲食 App 沒有回應。數據會自動回來。",
+  "Last 7 days, not counting today.": "最近 7 天，不含今天。",
 }

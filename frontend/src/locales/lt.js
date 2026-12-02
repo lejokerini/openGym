@@ -5893,4 +5893,13 @@ export default {
   "Preview on": "Peržiūra",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "šiek tiek trumpiau",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "Tavo treneris",
+  "Share with my trainer": "Bendrinti su mano treneriu",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "Tavo treneris mato tavo dienos sumas ir tikslus, bet niekada tavo valgių. Žetonas lieka užantspauduotas serveryje, kol to neišjungsi.",
+  "Shared with your trainer": "Bendrinama su tavo treneriu",
+  "No longer shared with your trainer": "Nebebendrinama su tavo treneriu",
+  "Linked, but nothing logged in the last 7 days.": "Susieta, bet per paskutines 7 dienas nieko neįrašyta.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "Mitybos programėlė neatsakė. Skaičiai sugrįš patys.",
+  "Last 7 days, not counting today.": "Paskutinės 7 dienos, neskaičiuojant šiandienos.",
 }

@@ -5907,4 +5907,13 @@ export default {
   "Preview on": "Anteprima su",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "un po’ più corto",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "Il tuo trainer",
+  "Share with my trainer": "Condividi con il mio trainer",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "Il tuo trainer vede i totali del giorno e gli obiettivi, mai i tuoi pasti. Il token resta sigillato sul server finché non lo disattivi.",
+  "Shared with your trainer": "Condiviso con il tuo trainer",
+  "No longer shared with your trainer": "Non più condiviso con il tuo trainer",
+  "Linked, but nothing logged in the last 7 days.": "Collegato, ma niente registrato negli ultimi 7 giorni.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "L’app di nutrizione non ha risposto. I numeri torneranno da soli.",
+  "Last 7 days, not counting today.": "Ultimi 7 giorni, oggi escluso.",
 }

@@ -52,6 +52,7 @@ import { dashboardRoutes } from './trainers/dashboard-routes.js';
 import { createNotify } from './trainers/notify.js';
 import { OrgError } from './trainers/org-store.js';
 import { nutritionSourceFrom } from './sources/nutrition.js';
+import { createNutritionLinks, NUTRITION_TOKEN_RE } from './sources/nutrition-links.js';
 import { createPermissions } from './permissions.js';
 import { createShareLog } from './share-log.js';
 import { createToken, findToken, touchToken, listTokens, revokeTokens, scopedState, mergeScoped, readCategories, ScopeError, TOKEN_CATEGORIES, TOKEN_DAYS, DEFAULT_DAYS, TOKEN_PREFIX } from './tokens.js';
@@ -1597,6 +1598,8 @@ function removeAccount(u) {
   try { MEDIA.removeUser(u.id); } catch (e) { console.error('media: could not remove uploads of', u.id, e.message); }
   // Their integrations: connections, sealed secrets and anything still waiting to be sent.
   try { integrations.removeUser(u.id); } catch (e) { console.error('integrations: could not remove', u.id, e.message); }
+  // The nutrition token they shared for their trainer.
+  try { nutritionLinks.remove(u.id); NUTRITION.forget(u.id); } catch (e) { console.error('nutrition: could not remove the link of', u.id, e.message); }
   // Their grants, consents, roles and sharing log; as a trainer their name leaves members' logs.
   try {
     const members = org.removeUser(u.id);
@@ -2360,7 +2363,10 @@ function dataWritable() {
 
 // The trainer feature's routes (docs/TRAINERS.md): roles and consent (trainers/routes.js) and the
 // dashboard on top of it (trainers/dashboard-routes.js), sharing one guard and one sharing log.
-const NUTRITION = nutritionSourceFrom(process.env);
+// A member's nutrition token, shared from the openNutrition card so their trainer can see the
+// numbers (sources/nutrition-links.js); the source asks NUTRITION_URL with it, never anyone else.
+const nutritionLinks = createNutritionLinks({ dbOf: () => db, save: () => saveDb(), key: CAL_KEY });
+const NUTRITION = nutritionSourceFrom(process.env, { tokenFor: uid => nutritionLinks.tokenFor(uid) });
 const trainerNotify = createNotify({ log: shareLog, sendPush: (uid, p) => sendPush(uid, p), langOf: uid => readStateCached(uid)?.lang || 'en' });
 const trainerRolesOf = uid => {
   const r = org.rolesOf(uid);
@@ -3040,6 +3046,36 @@ const routes = {
         logToken(user.id, 'token.end', gone[0]);
       }
       json(res, 200, { on: false });
+    },
+    // The nutrition token a member shares so their trainer sees the numbers (sources/nutrition-links.js,
+    // docs/TRAINERS.md "Nutrition"). Only with trainers on and NUTRITION_URL set, and only for
+    // that address: the server never asks any other host with it.
+    'GET /api/nutrition/link': async (req, res) => {
+      const user = readSession(req);
+      if (!user) return json(res, 401, { error: 'not signed in' });
+      json(res, 200, { available: TRAINERS && !!NUTRITION.url && !!CAL_KEY, url: NUTRITION.url || null, ...nutritionLinks.view(user.id) });
+    },
+    'PUT /api/nutrition/link': async (req, res) => {
+      const user = readSession(req);
+      if (!user) return json(res, 401, { error: 'not signed in' });
+      if (!TRAINERS || !NUTRITION.url) return json(res, 404, { error: 'not available on this server', code: 'unavailable' });
+      if (!CAL_KEY) return json(res, 503, { error: 'the server secret is missing' });
+      const body = await readBody(req);
+      const token = String(body?.token || '').trim();
+      if (!NUTRITION_TOKEN_RE.test(token)) return json(res, 400, { error: 'not a summary token', code: 'token' });
+      const ok = await NUTRITION.check(token);
+      if (ok !== true) return json(res, ok === 'revoked' ? 403 : 502, { error: 'the nutrition app did not accept it', code: ok });
+      const view = nutritionLinks.set(user.id, token);
+      NUTRITION.forget(user.id);
+      audit(req, 'nutrition.link', { user });
+      json(res, 200, { available: true, url: NUTRITION.url, ...view });
+    },
+    'DELETE /api/nutrition/link': async (req, res) => {
+      const user = readSession(req);
+      if (!user) return json(res, 401, { error: 'not signed in' });
+      if (nutritionLinks.remove(user.id)) audit(req, 'nutrition.unlink', { user });
+      NUTRITION.forget(user.id);
+      json(res, 200, { available: TRAINERS && !!NUTRITION.url && !!CAL_KEY, url: NUTRITION.url || null, linked: false });
     },
     // The feed itself, for a calendar app: no cookie, no header, the token in the path.
     'GET /api/calendar/{token}.ics': async (req, res) => {

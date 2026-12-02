@@ -5897,4 +5897,13 @@ export default {
   "Preview on": "미리 볼 화면",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "조금 짧게",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "내 트레이너",
+  "Share with my trainer": "트레이너와 공유",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "트레이너는 하루 합계와 목표만 보고, 식사 내용은 절대 보지 않아요. 이 옵션을 끌 때까지 토큰은 서버에 봉인된 채로 보관돼요.",
+  "Shared with your trainer": "트레이너와 공유했어요",
+  "No longer shared with your trainer": "더 이상 트레이너와 공유하지 않아요",
+  "Linked, but nothing logged in the last 7 days.": "연결됨, 하지만 최근 7일간 기록이 없어요.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "영양 앱이 응답하지 않았어요. 숫자는 저절로 돌아와요.",
+  "Last 7 days, not counting today.": "최근 7일, 오늘 제외.",
 }

@@ -1139,6 +1139,63 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/CalendarFeed' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/nutrition/link:
+    get:
+      tags: [trainers]
+      operationId: nutritionLinkGet
+      summary: Whether this profile shares a nutrition token with its trainers
+      description: >-
+        The token a member shares from the openNutrition card so a trainer whose grant has nutrition at
+        See gets the numbers (docs/TRAINERS.md, "Nutrition"). `available` is false unless the server runs
+        with `TRAINERS` and `NUTRITION_URL`; `url` is that address. The token itself is never answered.
+      responses:
+        '200':
+          description: The link, or `linked false`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NutritionLink' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    put:
+      tags: [trainers]
+      operationId: nutritionLinkSet
+      summary: Share a nutrition token with the server, for trainers
+      description: >-
+        The `on_…` token with `summary:read` that this device already uses. The server reads the summary
+        at `NUTRITION_URL` once with it before it keeps it, sealed (sources/nutrition-links.js). A new token
+        replaces the old one.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string, pattern: '^on_[A-Za-z0-9_-]{16,200}$' }
+      responses:
+        '200':
+          description: Shared.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NutritionLink' }
+        '400': { description: Not a summary token (`code token`). }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { description: The nutrition app refused the token (`code revoked`). }
+        '404': { description: Trainers or `NUTRITION_URL` are off on this server (`code unavailable`). }
+        '502': { description: The nutrition app could not be reached, or did not answer a summary (`code unreachable` or `notnutrition`). }
+        '503': { description: The server secret is missing. }
+    delete:
+      tags: [trainers]
+      operationId: nutritionLinkDelete
+      summary: Stop sharing the nutrition token
+      description: The server forgets the token and what it read with it. The device link stays.
+      responses:
+        '200':
+          description: Not shared any more.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NutritionLink' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
   /api/calendar/{token}.ics:
     get:
       tags: [tokens]
@@ -6246,6 +6303,14 @@ components:
         bodyweight: { type: string, enum: [off, view, apply] }
         measurements: { type: string, enum: [off, view, apply] }
         notes: { type: string, enum: [off, view] }
+    NutritionLink:
+      type: object
+      properties:
+        available: { type: boolean, description: The server can keep a nutrition token (trainers and NUTRITION_URL on). }
+        url: { type: string, nullable: true, description: The nutrition app the server reads (NUTRITION_URL). }
+        linked: { type: boolean }
+        hint: { type: string, description: The token's last four characters. }
+        at: { type: integer, description: When it was shared (ms). }
     CalendarFeed:
       type: object
       properties:

@@ -5862,4 +5862,13 @@ export default {
   "Preview on": "Pratinjau di",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "sedikit lebih singkat",
+  // Nutrition shared with the trainer (Macrolens / openNutrition summary)
+  "Your trainer": "Trainer-mu",
+  "Share with my trainer": "Bagikan ke trainer saya",
+  "Your trainer sees your daily totals and targets, never your meals. The token is kept sealed on the server until you turn this off.": "Trainer-mu melihat total harian dan targetmu, tidak pernah makananmu. Token tetap tersegel di server sampai kamu mematikan ini.",
+  "Shared with your trainer": "Dibagikan ke trainer-mu",
+  "No longer shared with your trainer": "Tidak lagi dibagikan ke trainer-mu",
+  "Linked, but nothing logged in the last 7 days.": "Tertaut, tapi tidak ada catatan dalam 7 hari terakhir.",
+  "The nutrition app did not answer. The numbers come back by themselves.": "Aplikasi nutrisi tidak menjawab. Angkanya akan kembali sendiri.",
+  "Last 7 days, not counting today.": "7 hari terakhir, tanpa hari ini.",
 };

@@ -16,6 +16,9 @@
 /** The default: nobody is linked, every summary is empty. */
 export const nullSource = Object.freeze({
   id: 'none',
+  url: '',
+  check: async () => 'unreachable',
+  forget: () => {},
   status: () => 'not-linked',
   getSummary: async () => null,
 });
@@ -39,7 +42,7 @@ export function cleanDay(d) {
 }
 
 /**
- * openNutrition, for when it is public: `url` is the instance (NUTRITION_URL), `tokenFor(memberId)`
+ * openNutrition (or any app serving opennutrition.summary.v1, such as Macrolens): `url` is the instance (NUTRITION_URL), `tokenFor(memberId)`
  * the member's sealed `summary:read` token or null (not linked). Answers are cached `cacheMs`.
  */
 export function openNutritionSource({ url, tokenFor = () => null, fetchImpl = globalThis.fetch, cacheMs = 15 * 60000, now = Date.now } = {}) {
@@ -48,6 +51,25 @@ export function openNutritionSource({ url, tokenFor = () => null, fetchImpl = gl
   const base = String(url || '').replace(/\/+$/, '');
   return {
     id: 'opennutrition',
+    url: base,
+    /** Does this token read a summary here? true, or a reason: 'revoked' (401/403), 'unreachable', 'notnutrition'. */
+    async check(token) {
+      if (!base || !token) return 'unreachable';
+      let r;
+      try {
+        r = await fetchImpl(`${base}/api/v1/integration/summary?from=${iso(now() - DAY)}&to=${iso(now())}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' }, signal: AbortSignal.timeout?.(5000)
+        });
+      } catch { return 'unreachable'; }
+      if (r.status === 401 || r.status === 403) return 'revoked';
+      if (!r.ok) return 'unreachable';
+      try { const body = await r.json(); return Array.isArray(body?.days) ? true : 'notnutrition'; } catch { return 'notnutrition'; }
+    },
+    /** Drop what is cached for a member (they stopped sharing, or shared a new token). */
+    forget(memberId) {
+      for (const k of [...cache.keys()]) if (k.startsWith(memberId + '|')) cache.delete(k);
+      errors.delete(memberId);
+    },
     status(memberId) {
       if (!base || !tokenFor(memberId)) return 'not-linked';
       return errors.get(memberId) > now() - cacheMs ? 'error' : 'ok';
